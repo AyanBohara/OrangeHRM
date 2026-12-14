@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrangeHRM Website Testing</title>
+  <style>
+    :root {
+      --orange: #f47a20;
+      --dark: #1f2933;
+      --text: #4b5563;
+      --surface: #ffffff;
+      --background: #fff8f2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--background), #fff);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    main {
+      width: min(980px, 100%);
+      padding: 48px;
+      background: var(--surface);
+      border-top: 6px solid var(--orange);
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(31, 41, 51, 0.12);
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: var(--dark);
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.1;
+    }
+
+    h1 span {
+      color: var(--orange);
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .scope {
+      margin-top: 28px;
+      padding: 18px 20px;
+      background: #fff3e9;
+      border-left: 4px solid var(--orange);
+      border-radius: 6px;
+    }
+
+    .scope strong {
+      color: var(--dark);
+    }
+
+    .login-card {
+      padding: 24px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      background: #fafafa;
+    }
+
+    .login-card h2 {
+      margin: 0 0 20px;
+      color: var(--dark);
+      text-align: center;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font: inherit;
+    }
+
+    input:focus {
+      border-color: var(--orange);
+      outline: 3px solid rgba(244, 122, 32, 0.16);
+    }
+
+    input.invalid {
+      border-color: #dc2626;
+    }
+
+    .password-row {
+      position: relative;
+    }
+
+    .password-row input {
+      padding-right: 76px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      border: 0;
+      color: var(--orange);
+      background: transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transform: translateY(-50%);
+    }
+
+    .error {
+      min-height: 18px;
+      margin: 5px 0 0;
+      color: #dc2626;
+      font-size: 0.82rem;
+    }
+
+    .submit {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      border-radius: 6px;
+      color: #fff;
+      background: var(--orange);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit:hover {
+      background: #d96310;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 14px 0 0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .message.success {
+      color: #15803d;
+    }
+
+    .message.failure {
+      color: #dc2626;
+    }
+
+    .demo-hint {
+      margin-top: 10px;
+      color: #6b7280;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 30px 22px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="content">
+      <section>
+        <h1>OrangeHRM <span>Website Testing</span></h1>
+        <p>
+          We are testing all possible features and areas of the OrangeHRM website
+          to ensure it works correctly, securely, and smoothly. Our testing includes
+          login and registration, navigation, forms, employee management,
+          administration, leave, time and attendance, reports, notifications,
+          validation, error handling, responsiveness, browser compatibility,
+          and overall user experience.
+        </p>
+        <div class="scope">
+          <strong>Testing Goal:</strong> To identify defects, verify required
+          functionality, and confirm that every accessible section delivers a
+          reliable and user-friendly experience.
+        </div>
+      </section>
+
+      <section class="login-card" aria-labelledby="login-title">
+        <h2 id="login-title">Login</h2>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text"
+              autocomplete="username" placeholder="Enter username"
+              aria-describedby="username-error">
+            <p id="username-error" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-row">
+              <input id="password" name="password" type="password"
+                autocomplete="current-password" placeholder="Enter password"
+                aria-describedby="password-error">
+              <button class="toggle-password" type="button"
+                id="toggle-password" aria-label="Show password">Show</button>
+            </div>
+            <p id="password-error" class="error" aria-live="polite"></p>
+          </div>
+
+          <button class="submit" type="submit">Login</button>
+          <p id="login-message" class="message" aria-live="polite"></p>
+          <p class="demo-hint">Demo account: Admin / admin123</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const usernameError = document.getElementById("username-error");
+    const passwordError = document.getElementById("password-error");
+    const loginMessage = document.getElementById("login-message");
+    const togglePassword = document.getElementById("toggle-password");
+
+    function setFieldError(input, errorElement, message) {
+      input.classList.toggle("invalid", Boolean(message));
+      input.setAttribute("aria-invalid", Boolean(message).toString());
+      errorElement.textContent = message;
+    }
+
+    function validateLogin(username, password) {
+      let isValid = true;
+
+      if (!username.trim()) {
+        setFieldError(usernameInput, usernameError, "Username is required.");
+        isValid = false;
+      } else if (username.trim().length < 3) {
+        setFieldError(usernameInput, usernameError, "Username must be at least 3 characters.");
+        isValid = false;
+      } else {
+        setFieldError(usernameInput, usernameError, "");
+      }
+
+      if (!password) {
+        setFieldError(passwordInput, passwordError, "Password is required.");
+        isValid = false;
+      } else if (password.length < 6) {
+        setFieldError(passwordInput, passwordError, "Password must be at least 6 characters.");
+        isValid = false;
+      } else {
+        setFieldError(passwordInput, passwordError, "");
+      }
+
+      return isValid;
+    }
+
+    usernameInput.addEventListener("input", () => {
+      if (usernameInput.classList.contains("invalid")) {
+        validateLogin(usernameInput.value, passwordInput.value);
+      }
+    });
+
+    passwordInput.addEventListener("input", () => {
+      if (passwordInput.classList.contains("invalid")) {
+        validateLogin(usernameInput.value, passwordInput.value);
+      }
+    });
+
+    togglePassword.addEventListener("click", () => {
+      const showPassword = passwordInput.type === "password";
+      passwordInput.type = showPassword ? "text" : "password";
+      togglePassword.textContent = showPassword ? "Hide" : "Show";
+      togglePassword.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+      loginMessage.textContent = "";
+      loginMessage.className = "message";
+
+      if (!validateLogin(username, password)) {
+        loginMessage.textContent = "Please correct the highlighted fields.";
+        loginMessage.classList.add("failure");
+        return;
+      }
+
+      if (username.trim() === "Admin" && password === "admin123") {
+        loginMessage.textContent = "Login successful.";
+        loginMessage.classList.add("success");
+      } else {
+        loginMessage.textContent = "Invalid credentials.";
+        loginMessage.classList.add("failure");
+      }
+    });
+  </script>
+</body>
+</html>
